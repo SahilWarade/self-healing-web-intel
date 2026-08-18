@@ -1,0 +1,26 @@
+# Core framework
+fastapi==0.115.12
+uvicorn[standard]==0.34.3
+
+# Database
+sqlalchemy[asyncio]==2.0.41
+aiosqlite==0.21.0
+alembic==1.16.2
+
+# Async PostgreSQL driver (uncomment for production)
+# asyncpg==0.31.0
+
+# Bright Data
+brightdata-sdk==2.5.2
+httpx==0.28.1
+
+# LLM
+google-genai>=1.0.0
+
+# Configuration
+python-dotenv==1.1.0
+pydantic-settings==2.9.1
+pydantic==2.11.4
+
+# Utilities
+python-dateutil==2.9.0

@@ -1,0 +1,62 @@
+[
+  {
+    "story_id": "ykq7ym",
+    "rank": 1,
+    "title": "Rethinking Database Programming",
+    "url": "https://acadia.engineering/blog/rethinking-database-programming",
+    "domain": "acadia.engineering",
+    "score": 29,
+    "author": "janiczek",
+    "tags": ["databases", "elm", "plt"],
+    "comment_count": 16,
+    "submitted_at": "2026-08-18 03:34:54"
+  },
+  {
+    "story_id": "05ocit",
+    "rank": 2,
+    "title": "How Bluesky draws its logo on screenshots",
+    "url": "https://timmarinin.net/2026/bluesky-screenshots/",
+    "domain": "timmarinin.net",
+    "score": 69,
+    "author": "mt",
+    "tags": ["ios"],
+    "comment_count": 7,
+    "submitted_at": "2026-08-17 16:46:01"
+  },
+  {
+    "story_id": "izrwdc",
+    "rank": 3,
+    "title": "GitHub has alternatives, but no replacement",
+    "url": "https://lalitm.com/post/github-alternatives/",
+    "domain": "lalitm.com",
+    "score": 53,
+    "author": "lalitm",
+    "tags": ["vcs"],
+    "comment_count": 41,
+    "submitted_at": "2026-08-17 12:12:44"
+  },
+  {
+    "story_id": "0zdh32",
+    "rank": 4,
+    "title": "Does it make sense to switch to a Github Alternative?",
+    "url": "https://lobste.rs/s/0zdh32/does_it_make_sense_switch_github",
+    "domain": "lobste.rs",
+    "score": 76,
+    "author": "dhruvp",
+    "tags": ["ask", "programming"],
+    "comment_count": 77,
+    "submitted_at": "2026-08-17 09:03:05"
+  },
+  {
+    "story_id": "wya4zt",
+    "rank": 5,
+    "title": "A Preview of DuckDB v2.0",
+    "url": "https://duckdb.org/2026/08/17/duckdb-20-highlights.html",
+    "domain": "duckdb.org",
+    "score": 53,
+    "author": "mpweiher",
+    "tags": ["databases"],
+    "comment_count": 0,
+    "submitted_at": "2026-08-17 11:13:25"
+  }
+]

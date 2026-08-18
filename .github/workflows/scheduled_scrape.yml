@@ -1,0 +1,25 @@
+name: Scheduled Scrape
+
+# Run every 6 hours to collect snapshots for change detection
+on:
+  schedule:
+    - cron: '0 */6 * * *'  # Every 6 hours
+  workflow_dispatch:  # Also allow manual triggers
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Trigger collection
+        run: |
+          curl -X POST "${{ secrets.API_BASE_URL }}/api/scraper/collect" \
+            -H "Content-Type: application/json" \
+            --fail --silent --show-error \
+            --max-time 300
+        env:
+          API_BASE_URL: ${{ secrets.API_BASE_URL }}
+
+      - name: Check result
+        if: failure()
+        run: echo "Collection failed — check the API logs"
