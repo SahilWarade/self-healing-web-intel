@@ -109,16 +109,29 @@ async def collect_and_store(db: AsyncSession = Depends(get_db)):
 
         # Store stories in database
         for idx, record in enumerate(results):
+            # Clean the data — the scraper returns some quirky formats:
+            # - rank is always 1 → use array position instead
+            # - author may contain multiple space-separated usernames → take first
+            # - tags may be a list or a comma-separated string
+            raw_author = record.get("author", "") or ""
+            clean_author = raw_author.split()[0] if raw_author else ""
+
+            raw_tags = record.get("tags", [])
+            if isinstance(raw_tags, str):
+                clean_tags = [t.strip() for t in raw_tags.split(",") if t.strip()]
+            else:
+                clean_tags = raw_tags if isinstance(raw_tags, list) else []
+
             story = Story(
                 snapshot_id=snapshot.id,
                 story_id=record.get("story_id", f"unknown_{idx}"),
-                rank=record.get("rank", idx + 1),
+                rank=idx + 1,  # Position-based rank (scraper returns 1 for all)
                 title=record.get("title", "Untitled"),
                 url=record.get("url"),
                 domain=record.get("domain"),
                 score=record.get("score", 0),
-                author=record.get("author"),
-                tags=record.get("tags", []),
+                author=clean_author,
+                tags=clean_tags,
                 comment_count=record.get("comment_count", 0),
                 submitted_at=record.get("submitted_at"),
             )

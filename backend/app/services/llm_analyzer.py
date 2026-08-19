@@ -4,7 +4,7 @@ LLM analysis service — uses Google Gemini to explain detected changes.
 WHY Gemini: Free tier, fast, good at structured reasoning. We send it
 the change report and ask it to explain what's happening in plain English.
 
-Uses the new `google-genai` SDK (the old `google-generativeai` is deprecated).
+Uses `google-genai` SDK with 'gemini-flash-latest' model alias.
 """
 
 import logging
@@ -15,7 +15,6 @@ from app.schemas import ChangeReport
 logger = logging.getLogger(__name__)
 settings = get_settings()
 
-# System prompt that gives the LLM context about the data domain
 SYSTEM_PROMPT = """You are an analyst monitoring Lobsters (lobste.rs), a niche,
 invite-only technology link aggregation community similar to Hacker News but
 smaller and more focused. You analyze changes in story rankings, scores, and
@@ -36,11 +35,10 @@ async def analyze_changes(report: ChangeReport) -> str:
     Send a change report to Gemini and get a natural language analysis.
     Returns the LLM's analysis as a string.
     """
-    if not settings.gemini_api_key:
+    if not settings.gemini_api_key or settings.gemini_api_key == "your_gemini_api_key_here":
         logger.warning("Gemini API key not configured — LLM analysis disabled")
         return "LLM analysis unavailable — Gemini API key not configured."
 
-    # Build a human-readable summary of changes for the LLM
     change_lines = []
     for c in report.changes:
         if c.change_type == "new":
@@ -88,17 +86,23 @@ Detailed changes:
 
 Analyze these changes. What's interesting? What trends do you see?"""
 
-    try:
-        client = genai.Client(api_key=settings.gemini_api_key)
-        response = client.models.generate_content(
-            model="gemini-2.0-flash",
-            contents=SYSTEM_PROMPT + "\n\n" + user_prompt,
-        )
+    candidate_models = ["gemini-flash-latest", "gemini-flash-lite-latest", "gemini-2.5-flash"]
+    last_error = None
 
-        analysis = response.text.strip()
-        logger.info(f"Gemini analysis generated ({len(analysis)} chars)")
-        return analysis
+    client = genai.Client(api_key=settings.gemini_api_key)
 
-    except Exception as e:
-        logger.error(f"Gemini analysis failed: {e}")
-        return f"LLM analysis failed: {str(e)}"
+    for model_name in candidate_models:
+        try:
+            response = client.models.generate_content(
+                model=model_name,
+                contents=SYSTEM_PROMPT + "\n\n" + user_prompt,
+            )
+            analysis = response.text.strip()
+            logger.info(f"Gemini analysis generated using {model_name} ({len(analysis)} chars)")
+            return analysis
+        except Exception as e:
+            last_error = e
+            logger.warning(f"Model {model_name} failed: {e}")
+
+    logger.error(f"Gemini analysis failed on all candidate models: {last_error}")
+    return f"LLM analysis failed: {str(last_error)}"
