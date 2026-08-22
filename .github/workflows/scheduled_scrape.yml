@@ -13,13 +13,13 @@ jobs:
     steps:
       - name: Trigger collection
         run: |
-          curl -X POST "${{ secrets.API_BASE_URL }}/api/scraper/collect" \
+          if [ -z "$API_BASE_URL" ]; then
+            echo "API_BASE_URL secret is not set in repository settings. Skipping remote cron trigger."
+            exit 0
+          fi
+          curl -X POST "$API_BASE_URL/api/scraper/collect" \
             -H "Content-Type: application/json" \
             --fail --silent --show-error \
             --max-time 300
         env:
           API_BASE_URL: ${{ secrets.API_BASE_URL }}
-
-      - name: Check result
-        if: failure()
-        run: echo "Collection failed — check the API logs"
